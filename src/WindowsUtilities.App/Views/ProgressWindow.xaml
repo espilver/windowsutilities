@@ -1,0 +1,128 @@
+<Window x:Class="WindowsUtilities.App.Views.ProgressWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:WindowsUtilities.App.ViewModels"
+        mc:Ignorable="d"
+        Title="{Binding Title}" Height="450" Width="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{x:Null}"
+        AllowsTransparency="True"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{DynamicResource PrimaryFont}">
+
+    <Border Background="{DynamicResource CardBrush}" 
+            BorderThickness="1" BorderBrush="#33FFFFFF"
+            CornerRadius="12" Margin="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="15" ShadowDepth="0" Color="Black" Opacity="0.3"/>
+        </Border.Effect>
+        <Grid Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,24">
+                <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding StatusText}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <!-- Overall Progress -->
+            <ProgressBar Grid.Row="1" Height="6" Value="{Binding ProgressValue}" Maximum="100"
+                        Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource DividerBrush}"
+                        BorderThickness="0" Margin="0,0,0,24"/>
+
+            <!-- Steps List -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Steps}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <!-- Icon Container -->
+                                <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <!-- Pending -->
+                                    <TextBlock x:Name="pendingIcon" Text="&#xE73C;" FontFamily="{DynamicResource IconFont}" 
+                                               FontSize="14" Foreground="{DynamicResource TextTertiaryBrush}"
+                                               Visibility="Visible"/>
+                                    
+                                    <!-- In Progress (Spinning) -->
+                                    <TextBlock x:Name="progressIcon" Text="&#xE895;" FontFamily="{DynamicResource IconFont}" 
+                                               FontSize="16" Foreground="{DynamicResource AccentBrush}"
+                                               Visibility="Collapsed" RenderTransformOrigin="0.5,0.5">
+                                        <TextBlock.RenderTransform>
+                                            <RotateTransform x:Name="rotateTransform" Angle="0"/>
+                                        </TextBlock.RenderTransform>
+                                    </TextBlock>
+
+                                    <!-- Success (Check) -->
+                                    <TextBlock x:Name="successIcon" Text="&#xE73E;" FontFamily="{DynamicResource IconFont}" 
+                                               FontSize="18" Foreground="{DynamicResource SuccessBrush}"
+                                               Visibility="Collapsed"/>
+                                    
+                                    <!-- Error (Cross) -->
+                                    <TextBlock x:Name="errorIcon" Text="&#xE711;" FontFamily="{DynamicResource IconFont}" 
+                                               FontSize="18" Foreground="{DynamicResource DangerBrush}"
+                                               Visibility="Collapsed"/>
+                                </Grid>
+                                
+                                <TextBlock Grid.Column="1" Text="{Binding Description}" FontSize="14" 
+                                           VerticalAlignment="Center" Margin="14,0,0,0"
+                                           x:Name="descText" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                            </Grid>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Status}" Value="InProgress">
+                                    <Setter TargetName="pendingIcon" Property="Visibility" Value="Collapsed"/>
+                                    <Setter TargetName="progressIcon" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="descText" Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                                    <Setter TargetName="descText" Property="FontWeight" Value="Medium"/>
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard x:Name="rotStory">
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="rotateTransform"
+                                                                 Storyboard.TargetProperty="Angle"
+                                                                 From="0" To="360" Duration="0:0:2"
+                                                                 RepeatBehavior="Forever"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <StopStoryboard BeginStoryboardName="rotStory"/>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Status}" Value="Completed">
+                                    <Setter TargetName="pendingIcon" Property="Visibility" Value="Collapsed"/>
+                                    <Setter TargetName="successIcon" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="descText" Property="Foreground" Value="{DynamicResource TextTertiaryBrush}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Status}" Value="Failed">
+                                    <Setter TargetName="pendingIcon" Property="Visibility" Value="Collapsed"/>
+                                    <Setter TargetName="errorIcon" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="descText" Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Actions Bar -->
+            <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+                <Button Content="Close" Style="{DynamicResource AccentButton}"
+                        Command="{Binding CloseCommand}"
+                        Width="100" Padding="0,8"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

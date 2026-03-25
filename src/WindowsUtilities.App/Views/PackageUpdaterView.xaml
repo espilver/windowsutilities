@@ -1,0 +1,203 @@
+<UserControl x:Class="WindowsUtilities.App.Views.PackageUpdaterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="{DynamicResource TextPrimaryBrush}"
+             FontFamily="{DynamicResource PrimaryFont}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Action Bar -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Style="{DynamicResource AccentButton}"
+                    Command="{Binding CheckUpdatesCommand}"
+                    Margin="0,0,8,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="{DynamicResource IconFont}" Text="&#xE72C;" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{DynamicResource PU_CheckUpdates}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <Button Style="{DynamicResource SubtleButton}"
+                    Content="{DynamicResource PU_UpdateSelected}"
+                    Command="{Binding UpdateSelectedCommand}"
+                    Margin="0,0,8,0"/>
+            <Button Style="{DynamicResource SubtleButton}"
+                    Command="{Binding ToggleArchivedViewCommand}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe Fluent Icons" Text="&#xE7B8;" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding ShowArchived, Converter={StaticResource BooleanToArchivedTextConverter}}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <!-- Options Bar -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <CheckBox Grid.Column="0" Content="{DynamicResource Common_SelectAll}"
+                      IsChecked="{Binding SelectAll}"
+                      Margin="0,0,20,0"
+                      Visibility="{Binding ShowArchived, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}"
+                      VerticalAlignment="Center"/>
+
+            <CheckBox Grid.Column="1" Content="{DynamicResource PU_IncludeUnknown}"
+                      IsChecked="{Binding IncludeUnknown}"
+                      Visibility="{Binding ShowArchived, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}"
+                      VerticalAlignment="Center"/>
+
+            <!-- Status -->
+            <Border Grid.Column="2" HorizontalAlignment="Right"
+                    VerticalAlignment="Center">
+                <TextBlock Text="{Binding StatusText}" FontSize="12"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding StatusText}"/>
+            </Border>
+        </Grid>
+
+        <!-- Package List (Active) -->
+        <Border Grid.Row="2" Background="{DynamicResource SubtleSurfaceBrush}"
+                CornerRadius="8" Padding="1"
+                BorderBrush="{DynamicResource DividerBrush}"
+                BorderThickness="1"
+                Visibility="{Binding ShowArchived, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}">
+            <ListView x:Name="PackagesList"
+                      ItemsSource="{Binding Packages}"
+                      Background="Transparent" BorderThickness="0"
+                      Foreground="{DynamicResource TextPrimaryBrush}"
+                      VirtualizingStackPanel.IsVirtualizing="True"
+                      VirtualizingStackPanel.VirtualizationMode="Recycling">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Width="36">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding IsSelected}" Margin="6,0,0,0"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{DynamicResource PU_Application}" Width="260">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{DynamicResource PU_PackageID}" Width="200">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Id}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{DynamicResource PU_Installed}" Width="100" DisplayMemberBinding="{Binding CurrentVersion}"/>
+                        <GridViewColumn Header="{DynamicResource PU_Available}" Width="100">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding AvailableVersion}" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{DynamicResource Common_Status}" Width="130">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Status}" TextTrimming="CharacterEllipsis"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{DynamicResource PU_Action}" Width="60">
+                             <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{DynamicResource IconButtonStyle}" 
+                                            Command="{Binding DataContext.ArchiveCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip="{DynamicResource PU_ArchiveToolTip}"
+                                            HorizontalAlignment="Center" Margin="0,0,0,0">
+                                        <TextBlock FontFamily="Segoe Fluent Icons" Text="&#xE7B8;" FontSize="14"/>
+                                    </Button>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Border>
+
+        <!-- Archived List -->
+        <Border Grid.Row="2" Background="{DynamicResource SubtleSurfaceBrush}"
+                CornerRadius="8" Padding="1"
+                BorderBrush="{DynamicResource DividerBrush}"
+                BorderThickness="1"
+                Visibility="{Binding ShowArchived, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <ListView ItemsSource="{Binding ArchivedPackages}"
+                      Background="Transparent" BorderThickness="0"
+                      Foreground="{DynamicResource TextPrimaryBrush}"
+                      VirtualizingStackPanel.IsVirtualizing="True"
+                      VirtualizingStackPanel.VirtualizationMode="Recycling">
+                <ListView.View>
+                    <GridView>
+                        <!-- Perfect mirroring of Updates list structure -->
+                        <GridViewColumn Width="36"/>
+                        <GridViewColumn Header="{DynamicResource PU_Application}" Width="260">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="{DynamicResource PU_PackageID}" Width="200">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Id}" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        
+                        <!-- Empty columns to maintain alignment -->
+                        <GridViewColumn Header="{DynamicResource PU_Installed}" Width="100"/>
+                        
+                        <GridViewColumn Header="{DynamicResource PU_Available}" Width="100">
+                             <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding AvailableVersion}"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        
+                        <GridViewColumn Header="{DynamicResource Common_Status}" Width="130"/>
+                        
+                        <GridViewColumn Header="{DynamicResource PU_Action}" Width="60">
+                             <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{DynamicResource IconButtonStyle}" 
+                                            Command="{Binding DataContext.RestoreCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip="{DynamicResource PU_Restore}"
+                                            HorizontalAlignment="Center">
+                                        <TextBlock FontFamily="Segoe Fluent Icons" Text="&#xE8B9;" FontSize="14"/>
+                                    </Button>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Border>
+        <!-- Loading Overlay -->
+        <Border Grid.Row="2" Background="#A0000000" CornerRadius="8"
+                Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}"
+                Panel.ZIndex="100">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <ProgressBar IsIndeterminate="True" Width="200" Height="4" Margin="0,0,0,12"/>
+                <TextBlock Text="{Binding StatusText}" Foreground="White" FontWeight="SemiBold"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

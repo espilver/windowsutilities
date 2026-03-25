@@ -1,0 +1,20 @@
+<Application x:Class="WindowsUtilities.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:WindowsUtilities.App.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <converters:RadioButtonConverter x:Key="RadioConverter"/>
+            <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+            <converters:BooleanToArchivedTextConverter x:Key="BooleanToArchivedTextConverter"/>
+            <converters:IntToVisibilityConverter x:Key="IntToVisibilityConverter"/>
+            <converters:ViewModelToBooleanConverter x:Key="ViewModelToBooleanConverter"/>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Default Theme (ThemeManager will override on startup) -->
+                <ResourceDictionary Source="Themes/FluentDark.xaml"/>
+                <!-- Fallback Language (ThemeManager will override on startup) -->
+                <ResourceDictionary Source="Localization/Strings.en.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,165 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ═══════════ Strings: English ═══════════ -->
+
+    <!-- Navigation -->
+    <sys:String x:Key="Nav_Modules">MODULES</sys:String>
+    <sys:String x:Key="Nav_PackageUpdater">Package Updater</sys:String>
+    <sys:String x:Key="Nav_PackageUpdater_Desc">Update installed apps</sys:String>
+    <sys:String x:Key="Nav_DeepUninstaller">Deep Uninstaller</sys:String>
+    <sys:String x:Key="Nav_DeepUninstaller_Desc">Remove and clean residuals</sys:String>
+    <sys:String x:Key="Nav_SystemCleaner">System Cleaner</sys:String>
+    <sys:String x:Key="Nav_SystemCleaner_Desc">Free up disk space</sys:String>
+    <sys:String x:Key="Nav_Settings">Settings</sys:String>
+    <sys:String x:Key="Nav_Settings_Desc">Theme, language</sys:String>
+    <sys:String x:Key="Nav_Dashboard">Home</sys:String>
+    <sys:String x:Key="Nav_Dashboard_Desc">System overview</sys:String>
+    <sys:String x:Key="Nav_Categories_Main">UTILITIES</sys:String>
+
+    <!-- Dashboard -->
+    <sys:String x:Key="Dash_Welcome">Welcome back</sys:String>
+    <sys:String x:Key="Dash_SystemStatus">Your System is Running Smoothly</sys:String>
+    <sys:String x:Key="Dash_AllChecks">All checks passed</sys:String>
+    <sys:String x:Key="Dash_LastScan">Last scan: {0}</sys:String>
+    <sys:String x:Key="Dash_UpdatesTitle">Software Updates</sys:String>
+    <sys:String x:Key="Dash_UpdatesDesc">Keep your applications up to date with the latest features and security fixes.</sys:String>
+    <sys:String x:Key="Dash_CleanupTitle">System Cleanup</sys:String>
+    <sys:String x:Key="Dash_CleanupDesc">Remove temporary files and reclaim disk space to keep your PC fast.</sys:String>
+    <sys:String x:Key="Dash_AppsTitle">Installed Apps</sys:String>
+    <sys:String x:Key="Dash_AppsDesc">Manage your installed programs and perform deep uninstalls of leftovers.</sys:String>
+    <sys:String x:Key="Dash_SysInfoTitle">System Information</sys:String>
+    <sys:String x:Key="Dash_SysInfoDesc">Detailed view of your hardware and OS configuration.</sys:String>
+    <sys:String x:Key="Dash_CheckUpdates">Refresh</sys:String>
+    <sys:String x:Key="Dash_QuickScan">Quick Scan</sys:String>
+    <sys:String x:Key="Dash_ViewApps">View Apps</sys:String>
+    <sys:String x:Key="Dash_MoreInfo">More Info</sys:String>
+
+    <!-- Main Window -->
+    <sys:String x:Key="Main_Title">Windows Utilities</sys:String>
+    <sys:String x:Key="Main_Subtitle">Advanced system management</sys:String>
+    
+    <sys:String x:Key="Tray_Open">Open Windows Utilities</sys:String>
+    <sys:String x:Key="Tray_Exit">Exit</sys:String>
+    <sys:String x:Key="Main_Admin">Admin</sys:String>
+    <sys:String x:Key="Main_NoAdmin">No Admin</sys:String>
+
+    <!-- Common -->
+    <sys:String x:Key="Common_SelectAll">Select all</sys:String>
+    <sys:String x:Key="Common_SelectNone">Select none</sys:String>
+    <sys:String x:Key="Common_Cancel">Cancel</sys:String>
+    <sys:String x:Key="Common_Pending">Pending...</sys:String>
+    <sys:String x:Key="Common_Installing">Installing...</sys:String>
+    <sys:String x:Key="Common_Installed">Installed</sys:String>
+    <sys:String x:Key="Common_Scan">Scan</sys:String>
+    <sys:String x:Key="Common_Search">Search...</sys:String>
+    <sys:String x:Key="Common_Name">Name</sys:String>
+    <sys:String x:Key="Common_Status">Status</sys:String>
+    <sys:String x:Key="Common_Updating">Updating</sys:String>
+    <sys:String x:Key="Common_Updated">Updated</sys:String>
+    <sys:String x:Key="Common_Error">Error</sys:String>
+    <sys:String x:Key="Common_Uninstalling">Uninstalling...</sys:String>
+    <sys:String x:Key="Common_Uninstalled">Uninstalled</sys:String>
+
+    <!-- Package Updater -->
+    <sys:String x:Key="PU_Title">Package Updater</sys:String>
+    <sys:String x:Key="PU_CheckUpdates">Refresh</sys:String>
+    <sys:String x:Key="PU_UpdateSelected">Update selected</sys:String>
+    <sys:String x:Key="PU_IncludeUnknown">Include third-party packages</sys:String>
+    <sys:String x:Key="PU_InitialStatus">Click 'Refresh' to scan your installed packages.</sys:String>
+    <sys:String x:Key="PU_Scanning">Scanning for outdated packages...</sys:String>
+    <sys:String x:Key="PU_Updating_Title">Application Updater</sys:String>
+    <sys:String x:Key="PU_Updating_Status">Updating your applications...</sys:String>
+    <sys:String x:Key="PU_Done_Title">Update Completed</sys:String>
+    <sys:String x:Key="PU_StepDownloading">Downloading files...</sys:String>
+    <sys:String x:Key="PU_StepInstalling">Installing package...</sys:String>
+    <sys:String x:Key="PU_StepFinished">Successfully finished</sys:String>
+    <sys:String x:Key="PU_AllUpToDate">All packages are up to date ✓</sys:String>
+    <sys:String x:Key="PU_UpdatesAvailable">{0} update(s) available</sys:String>
+    <sys:String x:Key="PU_Updating">Updating {0}... ({1}/{2})</sys:String>
+    <sys:String x:Key="PU_Done">Done — {0} package(s) processed.</sys:String>
+    <sys:String x:Key="PU_WingetCode">winget returned code {0}</sys:String>
+    <sys:String x:Key="PU_Error">Error: {0}</sys:String>
+    <sys:String x:Key="PU_NoSelected">No packages selected.</sys:String>
+    <sys:String x:Key="PU_Application">Application</sys:String>
+    <sys:String x:Key="PU_PackageID">Package ID</sys:String>
+    <sys:String x:Key="PU_Installed">Installed</sys:String>
+    <sys:String x:Key="PU_Available">Available</sys:String>
+
+    <!-- Deep Uninstaller -->
+    <sys:String x:Key="DU_InitialStatus">Click 'Scan' to load installed programs.</sys:String>
+    <sys:String x:Key="DU_NoUninstaller">✗ No uninstaller</sys:String>
+    <sys:String x:Key="DU_ScanningRemnants">Scanning remnants...</sys:String>
+    <sys:String x:Key="DU_DoneRemnants">✓ Done ({0} remnants)</sys:String>
+    <sys:String x:Key="DU_Title">Deep Uninstaller</sys:String>
+    <sys:String x:Key="DU_Scan">Scan installed programs</sys:String>
+    <sys:String x:Key="DU_UninstallSelected">Uninstall selected</sys:String>
+    <sys:String x:Key="DU_Scanning">Scanning registry...</sys:String>
+    <sys:String x:Key="DU_ProgramsFound">{0} program(s) found.</sys:String>
+    <sys:String x:Key="DU_Uninstalling_Title">Application Uninstaller</sys:String>
+    <sys:String x:Key="DU_Uninstalling_Status">Removing applications and traces...</sys:String>
+    <sys:String x:Key="DU_Done_Title">Uninstallation Completed</sys:String>
+    <sys:String x:Key="DU_Uninstalling">Uninstalling {0} ({1}/{2})</sys:String>
+    <sys:String x:Key="DU_StepUninstaller">Running native uninstaller...</sys:String>
+    <sys:String x:Key="DU_StepRemnants">Cleaning remnants and registry...</sys:String>
+    <sys:String x:Key="DU_StepFinished">Successfully removed</sys:String>
+    <sys:String x:Key="DU_Processed">Processed {0} program(s).</sys:String>
+    <sys:String x:Key="DU_NoSelected">No programs selected.</sys:String>
+    <sys:String x:Key="DU_Publisher">Publisher</sys:String>
+    <sys:String x:Key="DU_Version">Version</sys:String>
+    <sys:String x:Key="DU_Size">Size</sys:String>
+    <sys:String x:Key="DU_InstallDate">Install Date</sys:String>
+    <sys:String x:Key="DU_Type">Type</sys:String>
+    <sys:String x:Key="DU_Registry">Location</sys:String>
+    <sys:String x:Key="DU_UninstallLog">Uninstall Log</sys:String>
+
+    <!-- System Cleaner -->
+    <sys:String x:Key="SC_Title">System Cleaner</sys:String>
+    <sys:String x:Key="SC_Scan">Scan</sys:String>
+    <sys:String x:Key="SC_Clean">Clean selected</sys:String>
+    <sys:String x:Key="SC_Reclaimable">Reclaimable:</sys:String>
+    <sys:String x:Key="SC_ConsoleOutput">Console Output</sys:String>
+    <sys:String x:Key="SC_InitialStatus">Click 'Scan' to calculate cleanable space.</sys:String>
+    <sys:String x:Key="SC_ScanningTarget">Scanning target locations...</sys:String>
+    <sys:String x:Key="SC_ScanComplete">Scan complete. {0} of cleanable data found.</sys:String>
+    <sys:String x:Key="SC_NoSelected">No targets selected.</sys:String>
+    <sys:String x:Key="SC_Cleaning">Cleaning {0} ({1}/{2})...</sys:String>
+    <sys:String x:Key="SC_Complete">Cleanup complete! Freed {0} of disk space.</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Settings_Title">Settings</sys:String>
+    <sys:String x:Key="Settings_Appearance">Appearance</sys:String>
+    <sys:String x:Key="Settings_Theme">Theme</sys:String>
+    <sys:String x:Key="Settings_Theme_Desc">Select your preferred application theme</sys:String>
+    <sys:String x:Key="Settings_ThemeSystem">System default</sys:String>
+    <sys:String x:Key="Settings_ThemeDark">Dark</sys:String>
+    <sys:String x:Key="Settings_ThemeLight">Light</sys:String>
+    <sys:String x:Key="Settings_Language">Language</sys:String>
+    <sys:String x:Key="Settings_Language_Desc">Select your preferred application language</sys:String>
+    <sys:String x:Key="Settings_LangSystem">System default</sys:String>
+    <sys:String x:Key="Settings_LangEnglish">English</sys:String>
+    <sys:String x:Key="Settings_LangSpanish">Español</sys:String>
+
+    <sys:String x:Key="Settings_System">System</sys:String>
+    <sys:String x:Key="Settings_System_Desc">Configure application behavior and startup</sys:String>
+    <sys:String x:Key="Settings_Startup">Run at startup</sys:String>
+    <sys:String x:Key="Settings_Startup_Desc">Automatically start the application when you log in</sys:String>
+    <sys:String x:Key="Settings_Background">Background scanning</sys:String>
+    <sys:String x:Key="Settings_Background_Desc">Periodically check for updates and system health in the background</sys:String>
+    <sys:String x:Key="Settings_Sidebar">Compact sidebar</sys:String>
+    <sys:String x:Key="Settings_Sidebar_Desc">Use a collapsed navigation menu by default</sys:String>
+
+    <sys:String x:Key="PU_Archived">archived</sys:String>
+    <sys:String x:Key="PU_ViewArchived">View archived</sys:String>
+    <sys:String x:Key="PU_BackToUpdates">Back to updates</sys:String>
+    <sys:String x:Key="PU_ArchiveToolTip">Archive</sys:String>
+    <sys:String x:Key="PU_Restore">Restore</sys:String>
+    <sys:String x:Key="PU_Action">Action</sys:String>
+    <sys:String x:Key="PU_Actions">Actions</sys:String>
+    <sys:String x:Key="PU_Unknown">Unknown</sys:String>
+    <sys:String x:Key="DU_Tracing">Heuristic Analysis...</sys:String>
+    <sys:String x:Key="DU_DeepRegistry">Deep Registry Scan...</sys:String>
+    <sys:String x:Key="DU_ItemsRemoved">{0} items removed from system</sys:String>
+    <sys:String x:Key="DU_SafeDelete">Safe Delete Enabled</sys:String>
+</ResourceDictionary>

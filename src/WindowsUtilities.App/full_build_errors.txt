@@ -1,0 +1,20 @@
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App.csproj (en 76 ms).
+  Se ha restaurado c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.Core\WindowsUtilities.Core.csproj (en 76 ms).
+  WindowsUtilities.Core -> c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.Core\bin\Debug\net8.0-windows\WindowsUtilities.Core.dll
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\ViewModels\SystemCleanerViewModel.cs(169,13): warning CS0219: La variable 'completed' est├í asignada pero su valor nunca se usa [c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App_gneiyfhf_wpftmp.csproj]
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\ViewModels\PackageUpdaterViewModel.cs(273,36): warning CS8600: Se va a convertir un literal nulo o un posible valor nulo en un tipo que no acepta valores NULL [c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App_gneiyfhf_wpftmp.csproj]
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\ViewModels\SystemCleanerViewModel.cs(169,13): warning CS0219: La variable 'completed' est├í asignada pero su valor nunca se usa [c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App.csproj]
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\ViewModels\PackageUpdaterViewModel.cs(273,36): warning CS8600: Se va a convertir un literal nulo o un posible valor nulo en un tipo que no acepta valores NULL [c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App.csproj]
+  WindowsUtilities.App -> c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\bin\Debug\net8.0-windows\WindowsUtilities.dll
+
+Compilaci├│n correcta.
+
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\ViewModels\SystemCleanerViewModel.cs(169,13): warning CS0219: La variable 'completed' est├í asignada pero su valor nunca se usa [c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App_gneiyfhf_wpftmp.csproj]
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\ViewModels\PackageUpdaterViewModel.cs(273,36): warning CS8600: Se va a convertir un literal nulo o un posible valor nulo en un tipo que no acepta valores NULL [c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App_gneiyfhf_wpftmp.csproj]
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\ViewModels\SystemCleanerViewModel.cs(169,13): warning CS0219: La variable 'completed' est├í asignada pero su valor nunca se usa [c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App.csproj]
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\ViewModels\PackageUpdaterViewModel.cs(273,36): warning CS8600: Se va a convertir un literal nulo o un posible valor nulo en un tipo que no acepta valores NULL [c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App.csproj]
+    4 Advertencia(s)
+    0 Errores
+
+Tiempo transcurrido 00:00:01.52

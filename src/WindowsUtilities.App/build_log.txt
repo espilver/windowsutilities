@@ -1,0 +1,16 @@
+  Determinando los proyectos que se van a restaurar...
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App.csproj : warning NU1701: El paquete "H.NotifyIcon.Wpf 2.4.1" se restaur├│ con ".NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1" en lugar de la plataforma de destino del proyecto "net8.0-windows7.0". Puede que el paquete no sea totalmente compatible con el proyecto.
+  Todos los proyectos est├ín actualizados para la restauraci├│n.
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App.csproj : warning NU1701: El paquete "H.NotifyIcon.Wpf 2.4.1" se restaur├│ con ".NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1" en lugar de la plataforma de destino del proyecto "net8.0-windows7.0". Puede que el paquete no sea totalmente compatible con el proyecto.
+  WindowsUtilities.Core -> c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.Core\bin\Release\net8.0-windows\WindowsUtilities.Core.dll
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\MainWindow.xaml(97,10): error MC3088: Los elementos de propiedad no pueden incluirse en la mitad del contenido de un elemento. Deben colocarse antes o despu├®s del contenido. L├¡nea 97, posici├│n 10. [c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App.csproj]
+
+ERROR al compilar.
+
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App.csproj : warning NU1701: El paquete "H.NotifyIcon.Wpf 2.4.1" se restaur├│ con ".NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1" en lugar de la plataforma de destino del proyecto "net8.0-windows7.0". Puede que el paquete no sea totalmente compatible con el proyecto.
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App.csproj : warning NU1701: El paquete "H.NotifyIcon.Wpf 2.4.1" se restaur├│ con ".NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1" en lugar de la plataforma de destino del proyecto "net8.0-windows7.0". Puede que el paquete no sea totalmente compatible con el proyecto.
+c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\MainWindow.xaml(97,10): error MC3088: Los elementos de propiedad no pueden incluirse en la mitad del contenido de un elemento. Deben colocarse antes o despu├®s del contenido. L├¡nea 97, posici├│n 10. [c:\Users\Hugo\Documents\windowsutilities\src\WindowsUtilities.App\WindowsUtilities.App.csproj]
+    2 Advertencia(s)
+    1 Errores
+
+Tiempo transcurrido 00:00:00.96

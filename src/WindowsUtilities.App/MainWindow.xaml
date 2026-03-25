@@ -1,0 +1,305 @@
+<Window x:Class="WindowsUtilities.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:WindowsUtilities.App.ViewModels"
+        xmlns:views="clr-namespace:WindowsUtilities.App.Views"
+        xmlns:converters="clr-namespace:WindowsUtilities.App.Converters"
+        xmlns:tb="http://www.hardcodet.net/taskbar"
+        Title="Windows Utilities"
+        Width="1100" Height="720"
+        MinWidth="1050" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource BackgroundBrush}"
+        FontFamily="{DynamicResource PrimaryFont}">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Window.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PackageUpdaterViewModel}">
+            <views:PackageUpdaterView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DeepUninstallerViewModel}">
+            <views:DeepUninstallerView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SystemCleanerViewModel}">
+            <views:SystemCleanerView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid x:Name="rootGrid">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup x:Name="AdaptiveStates">
+                <VisualState x:Name="Wide">
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetName="sidebarBorder" 
+                                          Storyboard.TargetProperty="Width" 
+                                          To="260" Duration="0:0:0.25">
+                            <DoubleAnimation.EasingFunction>
+                                <CircleEase EasingMode="EaseOut"/>
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                    </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Compact">
+                    <Storyboard>
+                        <DoubleAnimation Storyboard.TargetName="sidebarBorder" 
+                                          Storyboard.TargetProperty="Width" 
+                                          To="72" Duration="0:0:0.25">
+                            <DoubleAnimation.EasingFunction>
+                                <CircleEase EasingMode="EaseOut"/>
+                            </DoubleAnimation.EasingFunction>
+                        </DoubleAnimation>
+                        <ThicknessAnimation Storyboard.TargetName="mainContent" 
+                                             Storyboard.TargetProperty="Margin" 
+                                             To="16,0,16,16" Duration="0:0:0.2"/>
+                        <ThicknessAnimation Storyboard.TargetName="headerBorder" 
+                                             Storyboard.TargetProperty="Padding" 
+                                             To="16,28,16,20" Duration="0:0:0.2"/>
+                    </Storyboard>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+
+        <tb:TaskbarIcon x:Name="MyNotifyIcon"
+                        IconSource="Assets/icon.ico"
+                        ToolTipText="Windows Utilities"
+                        MenuActivation="LeftOrRightClick">
+            <tb:TaskbarIcon.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="{DynamicResource Tray_Open}" Click="OpenMenuItem_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="&#xE770;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" VerticalAlignment="Center" FontSize="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <Separator/>
+                    <MenuItem Header="{DynamicResource Tray_Exit}" Click="ExitMenuItem_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="&#xE711;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" VerticalAlignment="Center" FontSize="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+            </tb:TaskbarIcon.ContextMenu>
+        </tb:TaskbarIcon>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- NAVIGATION PANE (W11 Style)             -->
+        <!-- ═══════════════════════════════════════ -->
+        <Border x:Name="sidebarBorder" Grid.Column="0"
+                Width="260"
+                Background="{DynamicResource SmokeBrush}"
+                BorderThickness="0">
+            <DockPanel Margin="0,8,0,0">
+
+                <!-- App Branding & Toggle -->
+                <Grid DockPanel.Dock="Top" Height="64" Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="72"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Command="{Binding ToggleCompactCommand}" 
+                            Style="{DynamicResource IconButtonStyle}"
+                            ToolTip="Toggle Sidebar"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="&#xE700;" FontFamily="{DynamicResource IconFont}" FontSize="16"/>
+                    </Button>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="4,0,0,0"
+                                VerticalAlignment="Center"
+                                Visibility="{Binding IsCompactMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}">
+                        <TextBlock Text="&#xE770;" FontFamily="{DynamicResource IconFont}"
+                                   FontSize="18" Foreground="{DynamicResource AccentBrush}"
+                                   VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="appTitle" Text="{DynamicResource Main_Title}" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Divider -->
+                <Border DockPanel.Dock="Top" Height="1"
+                        Background="{DynamicResource DividerBrush}" Margin="16,8,16,16"/>
+
+                <!-- Bottom Admin Status -->
+                <Border DockPanel.Dock="Bottom"
+                        Margin="8,12,8,16"
+                        CornerRadius="4" Padding="0,8"
+                        Background="{DynamicResource SubtleSurfaceBrush}"
+                        Height="36">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="56"/> <!-- 72 - 8 - 8 = 56 -->
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="&#xE83D;" FontFamily="{DynamicResource IconFont}"
+                                   FontSize="12" Foreground="{DynamicResource TextTertiaryBrush}"
+                                   VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="{Binding AdminStatus}" FontSize="11"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextTertiaryBrush}"
+                                   Visibility="{Binding IsCompactMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}"/>
+                    </Grid>
+                </Border>
+
+                <!-- Settings Button -->
+                <RadioButton DockPanel.Dock="Bottom" Style="{DynamicResource NavButton}"
+                             IsChecked="{Binding CurrentViewModel, Converter={StaticResource ViewModelToBooleanConverter}, ConverterParameter=SettingsViewModel}"
+                             Command="{Binding NavigateToSettingsCommand}"
+                             Margin="0,24,0,4">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="72"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="&#xE713;" FontFamily="{DynamicResource IconFont}"
+                                   FontSize="16" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextTertiaryBrush}"/>
+                        <TextBlock Grid.Column="1" Text="{DynamicResource Settings_Title}" FontSize="13" VerticalAlignment="Center"
+                                   Margin="8,0,0,0"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Visibility="{Binding IsCompactMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}"/>
+                    </Grid>
+                </RadioButton>
+
+
+                <!-- Nav Menu -->
+                <StackPanel Margin="0,4,0,0">
+                    <TextBlock Text="{DynamicResource Nav_Categories_Main}" FontSize="10" FontWeight="Bold" 
+                               Foreground="{DynamicResource TextTertiaryBrush}" Margin="24,16,0,12"
+                               Visibility="{Binding IsCompactMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}"/>
+                    <RadioButton Style="{DynamicResource NavButton}"
+                                 IsChecked="{Binding CurrentViewModel, Converter={StaticResource ViewModelToBooleanConverter}, ConverterParameter=DashboardViewModel}"
+                                 Command="{Binding NavigateToDashboardCommand}" Margin="0,2">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="72"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="&#xE80F;" FontFamily="{DynamicResource IconFont}"
+                                       FontSize="16" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextTertiaryBrush}"/>
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Nav_Dashboard}" FontSize="14" VerticalAlignment="Center" Margin="8,0,0,0"
+                                       Visibility="{Binding IsCompactMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}"/>
+                        </Grid>
+                    </RadioButton>
+
+                    <RadioButton Style="{DynamicResource NavButton}"
+                                 IsChecked="{Binding CurrentViewModel, Converter={StaticResource ViewModelToBooleanConverter}, ConverterParameter=PackageUpdaterViewModel}"
+                                 Command="{Binding NavigateToUpdaterCommand}" Margin="0,2">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="72"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="&#xE895;" FontFamily="{DynamicResource IconFont}"
+                                       FontSize="16" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextTertiaryBrush}"/>
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Nav_PackageUpdater}" FontSize="14" VerticalAlignment="Center" Margin="8,0,0,0"
+                                       Visibility="{Binding IsCompactMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}"/>
+                        </Grid>
+                    </RadioButton>
+
+
+
+                    <RadioButton Style="{DynamicResource NavButton}"
+                                 IsChecked="{Binding CurrentViewModel, Converter={StaticResource ViewModelToBooleanConverter}, ConverterParameter=DeepUninstallerViewModel}"
+                                 Command="{Binding NavigateToUninstallerCommand}" Margin="0,2">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="72"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="&#xE74D;" FontFamily="{DynamicResource IconFont}"
+                                       FontSize="16" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextTertiaryBrush}"/>
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Nav_DeepUninstaller}" FontSize="14" VerticalAlignment="Center" Margin="8,0,0,0"
+                                       Visibility="{Binding IsCompactMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}"/>
+                        </Grid>
+                    </RadioButton>
+
+                    <RadioButton Style="{DynamicResource NavButton}"
+                                 IsChecked="{Binding CurrentViewModel, Converter={StaticResource ViewModelToBooleanConverter}, ConverterParameter=SystemCleanerViewModel}"
+                                 Command="{Binding NavigateToCleanerCommand}" Margin="0,2">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="72"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="&#xEA99;" FontFamily="{DynamicResource IconFont}"
+                                       FontSize="16" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextTertiaryBrush}"/>
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Nav_SystemCleaner}" FontSize="14" VerticalAlignment="Center" Margin="8,0,0,0"
+                                       Visibility="{Binding IsCompactMode, Converter={StaticResource BooleanToVisibilityConverter}, ConverterParameter=Inverse}"/>
+                        </Grid>
+                    </RadioButton>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- MAIN CONTENT                            -->
+        <!-- ═══════════════════════════════════════ -->
+        <Grid Grid.Column="1" Background="{DynamicResource LayerBaseBrush}">
+            <DockPanel MaxWidth="1200" HorizontalAlignment="Center">
+                <!-- Page Header -->
+                <Border x:Name="headerBorder" DockPanel.Dock="Top" Padding="28,20,28,12">
+                    <TextBlock Text="{Binding CurrentViewTitle}"
+                               FontSize="28" FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                </Border>
+
+                <!-- Page Content -->
+                <ContentPresenter x:Name="mainContent" Content="{Binding CurrentViewModel, NotifyOnTargetUpdated=True}" 
+                                  Margin="28,0,28,28">
+                    <ContentPresenter.Resources>
+                        <!-- Small hack to trigger animation on content change -->
+                        <Storyboard x:Key="TransitionStoryboard">
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.4">
+                                <DoubleAnimation.EasingFunction>
+                                    <CircleEase EasingMode="EaseOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="20" To="0" Duration="0:0:0.4">
+                                <DoubleAnimation.EasingFunction>
+                                    <CircleEase EasingMode="EaseOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </ContentPresenter.Resources>
+                    <ContentPresenter.RenderTransform>
+                        <TranslateTransform Y="0"/>
+                    </ContentPresenter.RenderTransform>
+                    <ContentPresenter.Style>
+                        <Style TargetType="ContentPresenter">
+                            <Style.Triggers>
+                                <EventTrigger RoutedEvent="Binding.TargetUpdated">
+                                    <BeginStoryboard Storyboard="{StaticResource TransitionStoryboard}"/>
+                                </EventTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentPresenter.Style>
+                </ContentPresenter>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</Window>
